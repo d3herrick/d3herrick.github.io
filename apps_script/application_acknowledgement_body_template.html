@@ -6,10 +6,14 @@ Thank you for submitting an application to the Newton Tree Conservancy's Communi
 </p>
 <? if (isLeaderApp) { ?>
 <p>
-Your application indicated that you will be leading the tree planting group named <strong><?!=groupName?></strong> in your neighborhood. In addition to contacting homeowners directly, you may download the
+Your application indicated that you will be leading the tree planting group named <strong><?!=groupName?></strong>. In addition to contacting homeowners directly, you may download the
 <a href="https://www.newtontreeconservancy.org/s/NTC-Dear-Neighbor-Letter.docx">Dear Neighbor Letter Template</a>,
 enter the details of your group into the template, then email or leave a printed copy of the letter with them.
 </p>
+<? } else { ?>
+<? if ((groupName != null) && (groupName.length > 0)) { ?>
+Your application indicated that you will be a member of the tree planting group named <strong><?!=groupName?></strong>. 
+<? } ?>
 <? } ?>
 <p>
 If by the application deadline for the <a href="https://www.newtontreeconservancy.org/plantings/#upcoming">next planting day</a> the neighborhood planting group you specified in your application included at least 8 trees and 5 homeowners, the director from the Newton Tree Conservancy who is assigned to that planting group will be in touch with you as we approach the planting day. Otherwise, the Newton Tree Conservancy may include your application in a future planting, if a group forms near you.
