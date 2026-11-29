@@ -165,8 +165,9 @@ function onSubmit(e) {
   let cellRange   = sheet.getRange(rowIndex, columnIndex);
   let cellValue   = cellRange.getValue();
 
-  let isLeaderApp = null;
-  let groupName   = null;
+  let isLeaderApp   = null;
+  let groupName     = null;
+  let isGroupMember = true;
 
   if ("Yes" == cellValue) {
     columnIndex = sheet.getRange(GROUP_NAME_LEADER_RANGE).getColumn();
@@ -227,7 +228,8 @@ function onSubmit(e) {
     let groupLeaderTreeRecipientRange = sheet.getRange(rowIndex, sheet.getRange(GROUP_LEADER_TREE_RECIPIENT_RANGE).getColumn());
 
     if (!((groupLeaderRange.getValue() == "Yes") && (groupLeaderTreeRecipientRange.getValue() == "No"))) {
-      cellValue = sheet.getRange(DEFAULT_GROUP_NAME_RANGE).getValue();
+      cellValue      = sheet.getRange(DEFAULT_GROUP_NAME_RANGE).getValue();
+      isGroupMember = false;
 
       groupLeaderRange.setValue("No");
       groupLeaderTreeRecipientRange.setValue("");
@@ -310,7 +312,7 @@ function onSubmit(e) {
   let bodyTemplate = HtmlService.createTemplateFromFile(sheet.getRange(APPL_ACK_EMAIL_BODY_TEMPLATE_RANGE).getValue());
 
   bodyTemplate.isLeaderApp = isLeaderApp;
-  bodyTemplate.groupName   = groupName;
+  bodyTemplate.groupName   = isGroupMember ? groupName : null;
 
   let body = bodyTemplate.evaluate().getContent();
 
