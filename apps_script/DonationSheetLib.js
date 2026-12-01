@@ -19,7 +19,7 @@
 //                 "https://www.googleapis.com/auth/script.container.ui",
 //                 "https://www.googleapis.com/auth/script.send_mail"]
 //
-const DEPLOYMENT_VERSION                     = "30";
+const DEPLOYMENT_VERSION                     = "31";
 const DONATION_DATA_RANGE                    = "donation_data";
 const LAST_NAME_RANGE                        = "last_name";
 const FIRST_NAME_RANGE                       = "first_name";
@@ -611,39 +611,36 @@ function normalizeCheckData_(data, firstDataRow) {
           let sheet = getDonationDataSheet_();
           let key   = tokens[0] + " " + tokens[1];
 
-          let hits = sheet.getDataRange().createTextFinder(key).findAll();
+          let hits = sheet.getRange(STREET_ADDRESS_RANGE).createTextFinder(key).findAll();
 
           if (hits.length > 0) {
-            let emailAddressColumn  = sheet.getRange(EMAIL_ADDRESS_RANGE).getColumn();
-            let streetAddressColumn = sheet.getRange(STREET_ADDRESS_RANGE).getColumn();
-            let zipCodeColumn       = sheet.getRange(ZIP_CODE_RANGE).getColumn();
-            let lastNameColumn      = sheet.getRange(LAST_NAME_RANGE).getColumn();
-            let firstNameColumn     = sheet.getRange(FIRST_NAME_RANGE).getColumn();
+            let emailAddressColumn = sheet.getRange(EMAIL_ADDRESS_RANGE).getColumn();
+            let zipCodeColumn      = sheet.getRange(ZIP_CODE_RANGE).getColumn();
+            let lastNameColumn     = sheet.getRange(LAST_NAME_RANGE).getColumn();
+            let firstNameColumn    = sheet.getRange(FIRST_NAME_RANGE).getColumn();
 
             for (const h of hits) {
-              if (h.getColumn() == streetAddressColumn) {
-                let op1 = sheet.getRange(h.getRow(), zipCodeColumn).getValue().slice(0, 5);
-                let op2 = zipCode.slice(0, 5);
+              let op1 = sheet.getRange(h.getRow(), zipCodeColumn).getValue().slice(0, 5);
+              let op2 = zipCode.slice(0, 5);
+
+              if (op1 == op2) {
+                if (lastName.length > 0) {
+                  op1 = sheet.getRange(h.getRow(), lastNameColumn).getValue();
+                  op2 = lastName;
+                }
+                else if (firstName.length > 0) {
+                  op1 = sheet.getRange(h.getRow(), firstNameColumn).getValue();
+                  op2 = firstName;
+                }
+                else {
+                  continue;
+                }
 
                 if (op1 == op2) {
-                  if (lastName.length > 0) {
-                    op1 = sheet.getRange(h.getRow(), lastNameColumn).getValue();
-                    op2 = lastName;
-                  }
-                  else if (firstName.length > 0) {
-                    op1 = sheet.getRange(h.getRow(), firstNameColumn).getValue();
-                    op2 = firstName;
-                  }
-                  else {
-                    continue;
-                  }
+                  emailAddress = sheet.getRange(h.getRow(), emailAddressColumn).getValue();
 
-                  if (op1 == op2) {
-                    emailAddress = sheet.getRange(h.getRow(), emailAddressColumn).getValue();
-
-                    if (emailAddress.length > 0) {
-                      break;
-                    }
+                  if (emailAddress.length > 0) {
+                    break;
                   }
                 }
               }

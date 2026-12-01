@@ -13,7 +13,7 @@
 //
 // @OnlyCurrentDoc
 //
-const DEPLOYMENT_VERSION                       = "48";
+const DEPLOYMENT_VERSION                       = "49";
 const FORM_DATA_RANGE                          = "form_data";
 const HEADER_ROW_RANGE                         = "header_row";
 const PLANTING_DATE_RANGE                      = "planting_date";
@@ -284,19 +284,16 @@ function onSubmit(e) {
   cellRange = sheet.getRange(rowIndex, sheet.getRange(TREE_LOCATIONS_RANGE).getColumn());
   cellRange.setValue(normalizeTreeLocations_(cellRange.getValue()));
 
-  columnIndex = sheet.getRange(EMAIL_ADDRESS_RANGE).getColumn();
-  cellRange   = sheet.getRange(rowIndex, columnIndex);
-  cellValue   = cellRange.getValue();
+  cellRange = sheet.getRange(EMAIL_ADDRESS_RANGE);
+  cellValue = sheet.getRange(rowIndex, cellRange.getColumn()).getValue();
 
-  let hits = sheet.getDataRange().createTextFinder(cellValue).matchEntireCell(true).findAll();
+  let hits = cellRange.createTextFinder(cellValue).matchEntireCell(true).findAll();
 
   if (hits.length > 1) {
     let markSet = [];
 
     hits.forEach(function(h) {
-      if (h.getColumn() == columnIndex) {
-        markSet.push(h.getRow());
-      }
+      markSet.push(h.getRow());
     });
 
     if (markSet.length > 1) {
