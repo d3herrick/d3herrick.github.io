@@ -425,17 +425,20 @@ function onArchivePlantingDate() {
           e.splice(-2, 2);
         });
 
-        let queryRange   = file.getRange(ALL_REQUESTS_BY_ZIP_CODE_QUERY_RANGE);
-        let dstSheet     = file.insertSheet(dstName, queryRange.getSheet().getIndex());
-        let zipCodeA1    = srcSheet.getRange(ZIP_CODE_RANGE).getA1Notation().replace(/\d+/g, "");
+        let queryRange = file.getRange(ALL_REQUESTS_BY_ZIP_CODE_QUERY_RANGE);
+        let dstSheet   = file.insertSheet(dstName, queryRange.getSheet().getIndex());
+        let zipCodeA1  = srcSheet.getRange(ZIP_CODE_RANGE).getA1Notation().replace(/\d+/g, "");
 
         dstSheet.getRange(zipCodeA1).setNumberFormat("@");
         srcSheet.getRange(srcRow, 1, 1, srcSheet.getLastColumn()).copyTo(dstSheet.getRange("A1"));
         dstSheet.getRange(dstSheet.getLastRow() + 1, 1, dstData.length, dstData[0].length).setValues(dstData);
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_MEMBER_RANGE).getColumn());
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_LEADER_RANGE).getColumn());
+        dstSheet.setFrozenRows(1);
         dstSheet.getRange(1, 1, 1, dstSheet.getLastColumn()).setVerticalAlignment("bottom");
-        dstSheet.getRange(2, 1, dstSheet.getLastRow() - 1, dstSheet.getLastColumn()).setVerticalAlignment("top");
+        dstSheet.getRange(2, 1, dstSheet.getLastRow() - 1, dstSheet.getLastColumn()).
+          setNumberFormat("M/d/yyy h:mm:ss").
+          setVerticalAlignment("top");
 
         srcRange.clear();
         srcSheet.getRange(zipCodeA1).setNumberFormat("@");
