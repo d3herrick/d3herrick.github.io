@@ -13,7 +13,7 @@
 //
 // @OnlyCurrentDoc
 //
-const DEPLOYMENT_VERSION                       = "49";
+const DEPLOYMENT_VERSION                       = "50";
 const FORM_DATA_RANGE                          = "form_data";
 const HEADER_ROW_RANGE                         = "header_row";
 const PLANTING_DATE_RANGE                      = "planting_date";
@@ -434,6 +434,8 @@ function onArchivePlantingDate() {
         dstSheet.getRange(dstSheet.getLastRow() + 1, 1, dstData.length, dstData[0].length).setValues(dstData);
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_MEMBER_RANGE).getColumn());
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_LEADER_RANGE).getColumn());
+        dstSheet.getRange(1, 1, 1, dstSheet.getLastColumn()).setVerticalAlignment("bottom");
+        dstSheet.getRange(2, 1, dstSheet.getLastRow() - 1, dstSheet.getLastColumn()).setVerticalAlignment("top");
 
         srcRange.clear();
         srcSheet.getRange(zipCodeA1).setNumberFormat("@");
