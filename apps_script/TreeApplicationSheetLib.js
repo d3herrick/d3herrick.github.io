@@ -13,7 +13,7 @@
 //
 // @OnlyCurrentDoc
 //
-const DEPLOYMENT_VERSION                       = "50";
+const DEPLOYMENT_VERSION                       = "51";
 const FORM_DATA_RANGE                          = "form_data";
 const HEADER_ROW_RANGE                         = "header_row";
 const PLANTING_DATE_RANGE                      = "planting_date";
@@ -43,6 +43,7 @@ const ALL_REQUESTS_BY_ZIP_CODE_QUERY_RANGE     = "all_requests_by_zip_code_query
 const ALL_REQUESTS_BY_ZIP_CODE_QUERY_REF       = "G4:N";
 const INSERT_EMPTY_ROWS_MAX                    = 30;
 const ARCHIVED_DATA_NOTE                       = "Because it has concluded, data associated with the planting date has been archived.";
+const TIMESTAMP_FORMAT                         = "M/d/yyy h:mm:ss";
 const DEFAULT_PLANTING_DATE_NOT_SPECIFIED      = "Not specified";
 const DEFAULT_PLANTING_DATE_NAME_PROP          = "default_planting_date_prop";
 const NEWTON_TREE_CONSERVANCY_MENU             = "Newton Tree Conservancy";
@@ -435,10 +436,13 @@ function onArchivePlantingDate() {
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_MEMBER_RANGE).getColumn());
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_LEADER_RANGE).getColumn());
         dstSheet.setFrozenRows(1);
-        dstSheet.getRange(1, 1, 1, dstSheet.getLastColumn()).setVerticalAlignment("bottom");
-        dstSheet.getRange(2, 1, dstSheet.getLastRow() - 1, dstSheet.getLastColumn()).
-          setNumberFormat("M/d/yyy h:mm:ss").
-          setVerticalAlignment("top");
+
+        let lastRow    = dstSheet.getLastRow() - 1;
+        let lastColumn = dstSheet.getLastColumn();
+
+        dstSheet.getRange(1, 1, 1, lastColumn).setVerticalAlignment("bottom");
+        dstSheet.getRange(2, 1, lastRow, lastColumn).setVerticalAlignment("top");
+        dstSheet.getRange(2, 1, lastRow, 1).setNumberFormat(TIMESTAMP_FORMAT);
 
         srcRange.clear();
         srcSheet.getRange(zipCodeA1).setNumberFormat("@");
