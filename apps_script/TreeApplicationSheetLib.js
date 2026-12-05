@@ -437,12 +437,24 @@ function onArchivePlantingDate() {
         dstSheet.deleteColumn(srcSheet.getRange(GROUP_NAME_LEADER_RANGE).getColumn());
         dstSheet.setFrozenRows(1);
 
-        let lastRow    = dstSheet.getLastRow() - 1;
+        let lastRow    = dstSheet.getLastRow();
         let lastColumn = dstSheet.getLastColumn();
 
         dstSheet.getRange(1, 1, 1, lastColumn).setVerticalAlignment("bottom");
-        dstSheet.getRange(2, 1, lastRow, lastColumn).setVerticalAlignment("top");
-        dstSheet.getRange(2, 1, lastRow, 1).setNumberFormat(TIMESTAMP_FORMAT);
+        dstSheet.getRange(2, 1, (lastRow - 1), lastColumn).setVerticalAlignment("top");
+        dstSheet.getRange(2, 1, (lastRow - 1), 1).setNumberFormat(TIMESTAMP_FORMAT);
+
+        let maxRows = dstSheet.getMaxRows();
+        
+        if ((maxRows - lastRow) > 0) {
+          dstSheet.deleteRows((lastRow + 1), (maxRows - lastRow));
+        }
+
+        let maxColumns = dstSheet.getMaxColumns();
+        
+        if ((maxColumns - lastColumn) > 0) {
+          dstSheet.deleteColumns((lastColumn + 1), (maxColumns - lastColumn));
+        }
 
         srcRange.clear();
         srcSheet.getRange(zipCodeA1).setNumberFormat("@");
