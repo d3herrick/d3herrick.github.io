@@ -19,7 +19,7 @@
 //                 "https://www.googleapis.com/auth/script.container.ui",
 //                 "https://www.googleapis.com/auth/script.send_mail"]
 //
-const DEPLOYMENT_VERSION                     = "31";
+const DEPLOYMENT_VERSION                     = "32";
 const DONATION_DATA_RANGE                    = "donation_data";
 const LAST_NAME_RANGE                        = "last_name";
 const FIRST_NAME_RANGE                       = "first_name";
@@ -718,38 +718,33 @@ function normalizeDonationDate_(date) {
 function normalizeName_(name) {
   let normalizedName = normalizeString_(name);
 
-  if (normalizedName.search(/[\s+\-]/) != -1) {
-    let parts     = [];
-    let separator = null;
+  let parts     = [];
+  let separator = null;
 
-    let tokens = normalizedName.trim().split(/([\s+\-])/);
+  let tokens = normalizedName.trim().split(/([\s+\-])/);
 
-    tokens.forEach(function(t) {
-      if (t.length > 0) {
-        if ((t != " ") && (t != "-")) {
-          let part = t.trim().toLowerCase();
+  tokens.forEach(function(t) {
+    if (t.length > 0) {
+      if ((t != " ") && (t != "-")) {
+        let part = t.trim().toLowerCase();
 
-          part = part.charAt(0).toUpperCase() + part.slice(1);
+        part = part.charAt(0).toUpperCase() + part.slice(1);
 
-          if (parts.length > 0) {
-            parts.push(parts.pop() + separator + part);
-            separator = null;
-          }
-          else {
-            parts.push(part);
-          }
+        if (parts.length > 0) {
+          parts.push(parts.pop() + separator + part);
+          separator = null;
         }
-        else if (separator == null) {
-          separator = t;
+        else {
+          parts.push(part);
         }
       }
-    });
+      else if (separator == null) {
+        separator = t;
+      }
+    }
+  });
 
-    normalizedName = parts.pop();
-  }
-  else {
-    normalizedName = normalizedName.charAt(0).toUpperCase() + normalizedName.slice(1);
-  }
+  normalizedName = parts.pop();
 
   return normalizedName;
 }
