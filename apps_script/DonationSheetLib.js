@@ -19,7 +19,7 @@
 //                 "https://www.googleapis.com/auth/script.container.ui",
 //                 "https://www.googleapis.com/auth/script.send_mail"]
 //
-const DEPLOYMENT_VERSION                     = "32";
+const DEPLOYMENT_VERSION                     = "33";
 const DONATION_DATA_RANGE                    = "donation_data";
 const LAST_NAME_RANGE                        = "last_name";
 const FIRST_NAME_RANGE                       = "first_name";
@@ -545,8 +545,9 @@ function normalizeCheckData_(data, firstDataRow) {
       // Donation date
       row.push(normalizeDonationDate_(r[0]));
 
-      let lastName  = normalizeString_(r[1]);
-      let firstName = normalizeString_(r[2]);
+      let lastName   = normalizeString_(r[1]);
+      let firstName  = normalizeString_(r[2]);
+      let salutation = normalizeString_(r[3]); 
 
       if (firstName.length == 0) {
         if (lastName.length > 0) {
@@ -562,7 +563,7 @@ function normalizeCheckData_(data, firstDataRow) {
       row.push(firstName);
 
       // Salutation/Other names
-      row.push(normalizeString_(r[3]));
+      row.push(salutation);
 
       // Gross
       let gross = normalizeNumber_(r[4])
@@ -618,18 +619,22 @@ function normalizeCheckData_(data, firstDataRow) {
             let zipCodeColumn      = sheet.getRange(ZIP_CODE_RANGE).getColumn();
             let lastNameColumn     = sheet.getRange(LAST_NAME_RANGE).getColumn();
             let firstNameColumn    = sheet.getRange(FIRST_NAME_RANGE).getColumn();
+            let salutationTokens   = salutation.split(/[\s+]/);
 
             for (const h of hits) {
               let op1 = sheet.getRange(h.getRow(), zipCodeColumn).getValue().slice(0, 5);
               let op2 = zipCode.slice(0, 5);
 
               if (op1 == op2) {
+                let lastNameOp  = sheet.getRange(h.getRow(), lastNameColumn).getValue();
+                let firstNameOp = sheet.getRange(h.getRow(), firstNameColumn).getValue();
+
                 if (lastName.length > 0) {
-                  op1 = sheet.getRange(h.getRow(), lastNameColumn).getValue();
+                  op1 = lastNameOp;
                   op2 = lastName;
                 }
                 else if (firstName.length > 0) {
-                  op1 = sheet.getRange(h.getRow(), firstNameColumn).getValue();
+                  op1 = firstNameOp;
                   op2 = firstName;
                 }
                 else {
@@ -641,6 +646,24 @@ function normalizeCheckData_(data, firstDataRow) {
 
                   if (emailAddress.length > 0) {
                     break;
+                  }
+                }
+                else if (salutationTokens.length > 0) {
+                  if (salutationTokens.length > 1) {
+                    op1 = salutationTokens[1];
+                    op2 = lastNameOp;
+                  }
+                  else {
+                    op1 = salutationTokens[0];
+                    op2 = firstNameOp;
+                  }
+
+                  if (op1 == op2) {
+                    emailAddress = sheet.getRange(h.getRow(), emailAddressColumn).getValue();
+
+                    if (emailAddress.length > 0) {
+                      break;
+                    }
                   }
                 }
               }
