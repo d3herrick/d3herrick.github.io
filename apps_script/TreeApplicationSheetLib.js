@@ -525,37 +525,34 @@ function normalizeString_(value) {
 function normalizeName_(name) {
   let normalizedName = normalizeString_(name);
 
-  if (normalizedName.search(/[\s+\-]/) != -1) {
-    let parts     = [];
-    let separator = null;
+  let parts     = [];
+  let separator = null;
 
-    let tokens = normalizedName.trim().split(/([\s+\-])/);
+  let tokens = normalizedName.split(/([\s+\-])/);
 
-    tokens.forEach(function(t) {
-      if (t.length > 0) {
-        if ((t != " ") && (t != "-")) {
-          let part = t.trim().toLowerCase();
+  tokens.forEach(function(t) {
+    if (t.length > 0) {
+      if ((t != " ") && (t != "-")) {
+        let part = t.trim().toLowerCase();
 
-          part = part.charAt(0).toUpperCase() + part.slice(1);
+        part = part.charAt(0).toUpperCase() + part.slice(1);
 
-          if (parts.length > 0) {
-            parts.push(parts.pop() + separator + part);
-            separator = null;
-          }
-          else {
-            parts.push(part);
-          }
+        if (parts.length > 0) {
+          parts.push(parts.pop() + separator + part);
+          separator = null;
         }
-        else if (separator == null) {
-          separator = t;
+        else {
+          parts.push(part);
         }
       }
-    });
+      else if (separator == null) {
+        separator = t;
+      }
+    }
+  });
 
+  if (parts.length > 0) {
     normalizedName = parts.pop();
-  }
-  else {
-    normalizedName = normalizedName.charAt(0).toUpperCase() + normalizedName.slice(1);
   }
 
   return normalizedName;

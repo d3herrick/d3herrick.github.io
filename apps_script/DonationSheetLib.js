@@ -744,7 +744,7 @@ function normalizeName_(name) {
   let parts     = [];
   let separator = null;
 
-  let tokens = normalizedName.trim().split(/([\s+\-])/);
+  let tokens = normalizedName.split(/([\s+\-])/);
 
   tokens.forEach(function(t) {
     if (t.length > 0) {
@@ -767,7 +767,9 @@ function normalizeName_(name) {
     }
   });
 
-  normalizedName = parts.pop();
+  if (parts.length > 0) {
+    normalizedName = parts.pop();
+  }
 
   return normalizedName;
 }
