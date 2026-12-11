@@ -695,7 +695,7 @@ function normalizeCheckData_(data, firstDataRow) {
 }
 
 function normalizeString_(value) {
-  return value.toString().trim();
+  return (value != null) ? value.toString().trim() : "";
 }
 
 function normalizeNumber_(value) {
