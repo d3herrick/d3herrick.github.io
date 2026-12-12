@@ -19,7 +19,7 @@
 //                 "https://www.googleapis.com/auth/script.container.ui",
 //                 "https://www.googleapis.com/auth/script.send_mail"]
 //
-const DEPLOYMENT_VERSION                     = "33";
+const DEPLOYMENT_VERSION                     = "34";
 const DONATION_DATA_RANGE                    = "donation_data";
 const LAST_NAME_RANGE                        = "last_name";
 const FIRST_NAME_RANGE                       = "first_name";
@@ -1143,6 +1143,10 @@ function createDocumentAck_(donationObject, bodyTemplate, ackFolder) {
     docPrefix += donationObject.firstName + "_";
   }
 
+  if ((docPrefix.length == 0) && (donationObject.salutation.length > 0)) {
+    docPrefix += donationObject.salutation + "_";
+  }
+
   docPrefix = docPrefix.replaceAll(" ", "_");
 
   let docBody = bodyTemplate.evaluate().getContent();
@@ -1256,7 +1260,7 @@ function isMatchingDonation_(donationObject) {
 }
 
 function isAnonymousDonation_(donationObject) {
-  return ((donationObject.firstName.length == 0) && (donationObject.lastName.length == 0));
+  return ((donationObject.firstName.length == 0) && (donationObject.lastName.length == 0) && (donationObject.salutation.length == 0));
 }
 
 function sortPendingFiles_(unsortedFiles) {

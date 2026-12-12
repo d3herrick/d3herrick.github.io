@@ -44,20 +44,29 @@ P.O. Box 233
 <?!=Intl.DateTimeFormat("en-US", {year: 'numeric', month: 'long', day: 'numeric'}).format(Date.now())?>
 </p>
 <p>
-<? let fullName = firstName; ?>
-<? if (lastName.length > 0) { ?>
-<? fullName += " " + lastName; ?>
-<? } ?>
+<? let firstNameToken   = firstName; ?>
+<? let lastNameToken    = lastName; ?>
+<? let fullNameToken    = ""; ?>
 <? let salutationTokens = []; ?>
+<? if ((firstNameToken.length == 0) && (lastNameToken.length == 0)) { ?>
+<? fullNameToken  = salutation; ?>
+<? firstNameToken = fullNameToken; ?>
+<?!=fullNameToken?>
+<? } else { ?>
+<? fullNameToken = firstNameToken; ?>
+<? if (lastNameToken.length > 0) { ?>
+<? fullNameToken += " " + lastNameToken; ?>
+<? } ?>
 <? if (salutation.length > 0) { ?>
 <? salutationTokens = salutation.split(/\s+/); ?>
 <? if (salutationTokens.length == 1) { ?>
-<?!=firstName?> and <?!=salutation?> <?!=lastName?>
+<?!=firstNameToken?> and <?!=salutation?> <?!=lastNameToken?>
 <? } else if (salutationTokens.length >= 2) { ?>
-<?!=fullName?> and <?!=salutation?>
+<?!=fullNameToken?> and <?!=salutation?>
 <? } ?>
 <? } else { ?>
-<?!=fullName?>
+<?!=fullNameToken?>
+<? } ?>
 <? } ?>
 <? if (streetAddress.length > 0) { ?>
 <br><?!=streetAddress?>
@@ -70,9 +79,9 @@ P.O. Box 233
 <p>
 Dear
 <? if (salutationTokens.length == 0) { ?>
-<?!=firstName?>,
+<?!=firstNameToken?>,
 <? } else if (salutationTokens.length >= 1) { ?>
-<?!=firstName?> and <?!=salutationTokens[0]?>,
+<?!=firstNameToken?> and <?!=salutationTokens[0]?>,
 <? } ?>
 </p>
 <p>
@@ -132,11 +141,11 @@ For tax purposes, this letter is an acknowledgement of your donation to Newton T
 <div class="print-page-break address-container">
 <p>
 <? if (salutationTokens.length == 1) { ?>
-<?!=firstName?> and <?!=salutation?> <?!=lastName?>
+<?!=firstNameToken?> and <?!=salutation?> <?!=lastNameToken?>
 <? } else if (salutationTokens.length >= 2) { ?>
-<?!=fullName?> and <?!=salutation?>
+<?!=fullNameToken?> and <?!=salutation?>
 <? } else { ?>
-<?!=fullName?>
+<?!=fullNameToken?>
 <? } ?>
 <br><?!=streetAddress?>
 <br><?!=city?>, <?!=state?>, <?!=zipCode?>
